@@ -1,0 +1,82 @@
+const Leads = require("../schema/leads")
+
+exports.CreateLeads=async(req,res)=>{
+    try {
+        if(!req.body)
+        {
+            return res.status(400).json({
+                status:'error',
+                message:'fields are required'
+            })
+        }
+        const{client_name,mobile,email,from_city,to_city,price,date_of_Delevery,service_type,status,notes,company_id,user_id}=req.body;
+            const result=await Leads.create({client_name,mobile,email,from_city,to_city,price,date_of_Delevery,service_type,status,notes,user_id,company_id})
+            res.status(200).json({
+                status:'success',
+                result
+            })
+    } catch (error) {
+            res.status(400).json({
+                status:'error',
+                message:error.message
+            })
+    }   
+}
+exports.GetLeads=async (req,res) => {
+    try {
+        const result=await Leads.findAll()
+        res.status(200).json({
+            status:'success',
+            result
+        })
+    } catch (error) {
+        res.status(400).json({
+            status:'error',
+            message:error.message
+        })       
+    }
+}
+exports.UpdateLeads=async (req,res) => {
+    try {
+        const {ids}=req.params;
+        if(!req.body)
+        {
+            return res.status(400).json({
+                status:'error',
+                message:'body is required'
+            })
+        }
+        const result=await Leads.update(req.body,{where:{id:ids}})
+        if (!result) {
+            return res.status(400).json({
+                status:'error',
+                message:'data cannot be updated'
+            })
+        }
+        res.status(200).json({
+            status:'success',
+            result
+        })
+
+    } catch (error) {
+        res.status(400).json({
+            status:'error',
+         message:error.message
+        })
+    }    
+}
+exports.DeleteLeads=async (req,res) => {
+    try {
+        const {ids}=req.params
+         const result=Leads.destroy({where:{id:ids}})
+         res.status(200).json({
+            status:'success',
+            result
+         })
+    } catch (error) {
+        res.status(400).json({
+            status:'error',
+            message:error.message
+        })        
+    }  
+}
