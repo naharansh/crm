@@ -5,7 +5,7 @@ const routers=require('./routers/routers.js')
 const crouters=require('./routers/croutes.js')
 const  lrouters=require('./routers/leads.js')
 const  srouters=require('./routers/serviceleads.js')
-
+const strouters=require('./routers/status_type.js')
 const sequelize = require("./config/db");
 const cookieParser=require('cookie-parser')
 app.use(express.json())
@@ -15,6 +15,7 @@ app.use('/api/v1/',crouters)
 app.use('/api/v1/',routers)
 app.use('/api/v1',lrouters)
 app.use('/api/v1',srouters)
+app.use('/api/v1',strouters)
 sequelize.sync({ alter: true })
   .then(() => console.log("✅ Tables synced"))
   .catch(err => console.error("❌ Sync error:", err));

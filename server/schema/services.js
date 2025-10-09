@@ -22,7 +22,7 @@ const Services=sequelize.define('services',{
         allowNull: false,
         references: {
             model: Users,
-            key: 'user_id'
+            key: 'id'
         }
 
     }

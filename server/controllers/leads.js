@@ -1,4 +1,6 @@
-const Leads = require("../schema/leads")
+const Companies = require("../schema/companies");
+const Leads = require("../schema/leads");
+const Users = require("../schema/users");
 
 exports.CreateLeads=async(req,res)=>{
     try {
@@ -53,6 +55,7 @@ exports.UpdateLeads=async (req,res) => {
                 message:'data cannot be updated'
             })
         }
+        
         res.status(200).json({
             status:'success',
             result
@@ -79,4 +82,54 @@ exports.DeleteLeads=async (req,res) => {
             message:error.message
         })        
     }  
+}
+exports.Filters=async (req,res) => {
+    try {
+            const {status,date_of_Delevery,service_type}=req.query
+            const where={}
+            if(status)
+            {
+                where.status=status
+            }
+            if(service_type)
+            {
+                where.service_type=service_type
+            }
+            if(date_of_Delevery)
+            {
+                where.date_of_Delevery=date_of_Delevery
+            }
+            const result=await Leads.findAll({
+               where,
+                include:[
+                    {
+                        model:Users,
+                        as:'uid'
+                    },
+                    {
+                        model:Companies,
+                        as:'cid'
+                    }
+                ]
+            })
+            console.log(result)
+            res.status(200).json({
+                status:'success',
+                result
+            })
+    } catch (error) {
+        res.status(200).json({
+                status:'error',
+               message:error.message
+            })
+    }
+}
+exports.LeadsHistory=async (req,res) => {
+    try {
+        const result=await Leads.findAll({
+            
+        })
+    } catch (error) {
+        
+    }    
 }

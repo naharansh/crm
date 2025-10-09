@@ -22,7 +22,7 @@ const status=sequelize.define('Status',{
         allowNull: false,
         references: {
             model: Users,
-            key: 'user_id'
+            key: 'id'
         }
 
     }
